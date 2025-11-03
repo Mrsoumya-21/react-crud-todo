@@ -1,9 +1,18 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import AddTodo from './AddTodo';
 import Todos from './Todos';
 
 const Home = () => {
-  const [todos, setTodos] = useState([]);
+  // ✅ Load saved todos from localStorage on initial render
+  const [todos, setTodos] = useState(() => {
+    const savedTodos = localStorage.getItem('todos');
+    return savedTodos ? JSON.parse(savedTodos) : [];
+  });
+
+  // ✅ Automatically save todos to localStorage whenever they change
+  useEffect(() => {
+    localStorage.setItem('todos', JSON.stringify(todos));
+  }, [todos]);
 
   const addTodo = (title, desc) => {
     const newTodo = {
